@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 
-import 'navigation/app_shell.dart';
-
 class SolyonMoveApp extends StatelessWidget {
   const SolyonMoveApp({super.key});
 
@@ -29,8 +27,10 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+
+    /// Evento técnico: apertura de app
     _analytics.logEvent(
-      name: 'solyon_move_app_open',
+      name: 'app_open_solyon_move',
       parameters: {
         'env': 'debug',
         'platform': 'android',
@@ -38,16 +38,46 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  /// 🔐 EVENTO CANÓNICO — CREACIÓN DE CUENTA
+  /// Se llamará SOLO cuando el registro termine correctamente
+  Future<void> trackSignUpCompleted() async {
+    await _analytics.logEvent(
+      name: 'sign_up_completed',
+      parameters: {
+        'method': 'email',
+        'flow_version': 'v1_base',
+        'source': 'onboarding',
+        'user_profile_completed': true,
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return AppShell(
-      child: const Center(
-        child: Text(
-          'SOLYON MOVE',
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-          ),
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              'SOLYON MOVE',
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 24),
+
+            /// ⚠️ BOTÓN TEMPORAL DE TEST
+            /// (se elimina cuando conectemos Firebase Auth real)
+            ElevatedButton(
+              onPressed: () async {
+                await trackSignUpCompleted();
+              },
+              child: const Text('TEST SIGN UP COMPLETED'),
+            ),
+          ],
         ),
       ),
     );
