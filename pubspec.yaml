@@ -16,6 +16,7 @@ dependencies:
   # Firebase (base estable – SIN Messaging todavía)
   firebase_core: ^3.6.0
   firebase_analytics: ^11.3.0
+  firebase_auth: ^5.6.0
 
 dev_dependencies:
   flutter_test:

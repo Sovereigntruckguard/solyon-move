@@ -1,36 +1,18 @@
 # =========================
 # SOLYON Technologies S.A.S.
-# Flutter + Android + Firebase
+# SOLYON MOVE — Flutter + Android + Firebase
 # =========================
 
 # --- Flutter / Dart ---
 .dart_tool/
-.build/
 .pub/
+.pub-cache/
 build/
 .flutter-plugins
 .flutter-plugins-dependencies
 .packages
-.pub-cache/
-
-# --- Android ---
-/android/.gradle/
-/android/.cxx/
-/android/captures/
-/android/gradlew
-/android/gradlew.bat
-/android/local.properties
-/android/key.properties
-/android/**/GeneratedPluginRegistrant.java
-
-# --- Keystores (NUNCA subir) ---
-**/*.keystore
-**/*.jks
-
-# --- Firebase / Secrets ---
-**/google-services.json
-**/GoogleService-Info.plist
-secrets/
+coverage/
+*.log
 
 # --- IDEs ---
 .vscode/
@@ -41,11 +23,48 @@ secrets/
 .DS_Store
 Thumbs.db
 
-# --- Logs ---
-*.log
+# --- Android ---
+android/.gradle/
+android/.cxx/
+android/captures/
+android/local.properties
+android/key.properties
+android/**/GeneratedPluginRegistrant.java
 
-# --- Coverage / Test ---
-coverage/
+# Gradle wrappers are OK to keep (recommended), but ignore gradle cache
+.gradle/
 
-# --- Node / tooling residual (por si acaso) ---
+# --- Keystores (NUNCA subir) ---
+**/*.keystore
+**/*.jks
+
+# --- Firebase / Secrets (NUNCA subir) ---
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+secrets/
+*.env
+*.secret
+*.pem
+*.p12
+*.crt
+*.key
+*.json
+
+# --- iOS ---
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/ephemeral/
+ios/Flutter/App.framework
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+
+# --- Web / Windows / Linux / macOS build output ---
+web/.dart_tool/
+windows/build/
+linux/build/
+macos/build/
+
+# --- Node / tooling residual ---
 node_modules/
