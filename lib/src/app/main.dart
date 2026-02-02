@@ -47,7 +47,10 @@ class _HomeScreenState extends State<HomeScreen> {
         'method': 'email',
         'flow_version': 'v1_base',
         'source': 'onboarding',
-        'user_profile_completed': true,
+
+        // 🔴 FIX CRÍTICO — Firebase NO acepta boolean
+        'user_profile_completed': 'true', // ✅ STRING
+        // alternativa válida: 1
       },
     );
   }
