@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 
 class SolyonMoveApp extends StatelessWidget {
@@ -23,12 +24,17 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final FirebaseAnalytics _analytics = FirebaseAnalytics.instance;
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+
+  /// 🔐 CREDENCIALES FIJAS DE TEST (SOLO FASE 2)
+  static const String testEmail = 'test+v1@solyon.dev';
+  static const String testPassword = 'Test1234!';
 
   @override
   void initState() {
     super.initState();
 
-    /// Evento técnico: apertura de app
+    /// Evento técnico de apertura
     _analytics.logEvent(
       name: 'app_open_solyon_move',
       parameters: {
@@ -38,21 +44,31 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  /// 🔐 EVENTO CANÓNICO — CREACIÓN DE CUENTA
-  /// Se llamará SOLO cuando el registro termine correctamente
-  Future<void> trackSignUpCompleted() async {
-    await _analytics.logEvent(
-      name: 'sign_up_completed',
-      parameters: {
-        'method': 'email',
-        'flow_version': 'v1_base',
-        'source': 'onboarding',
+  /// ✅ EVENTO CANÓNICO: CUENTA CREADA
+  /// Se dispara SOLO si Firebase Auth confirma creación
+  Future<void> createTestUserAndTrack() async {
+    try {
+      await _auth.createUserWithEmailAndPassword(
+        email: testEmail,
+        password: testPassword,
+      );
 
-        // 🔴 FIX CRÍTICO — Firebase NO acepta boolean
-        'user_profile_completed': 'true', // ✅ STRING
-        // alternativa válida: 1
-      },
-    );
+      await _analytics.logEvent(
+        name: 'sign_up_completed',
+        parameters: {
+          'method': 'email',
+          'flow_version': 'v1_base',
+          'source': 'fixed_credentials_test',
+          'user_profile_completed': 'true', // 🔴 SIEMPRE string o number
+        },
+      );
+
+      debugPrint('✅ Usuario creado y evento enviado');
+    } on FirebaseAuthException catch (e) {
+      debugPrint('⚠️ FirebaseAuth error: ${e.code}');
+    } catch (e) {
+      debugPrint('❌ Error inesperado: $e');
+    }
   }
 
   @override
@@ -72,13 +88,10 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             const SizedBox(height: 24),
 
-            /// ⚠️ BOTÓN TEMPORAL DE TEST
-            /// (se elimina cuando conectemos Firebase Auth real)
+            /// 🔘 BOTÓN DE TEST CONTROLADO
             ElevatedButton(
-              onPressed: () async {
-                await trackSignUpCompleted();
-              },
-              child: const Text('TEST SIGN UP COMPLETED'),
+              onPressed: createTestUserAndTrack,
+              child: const Text('TEST CREATE ACCOUNT'),
             ),
           ],
         ),
